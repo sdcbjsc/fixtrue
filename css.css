@@ -1,0 +1,507 @@
+ :root{
+    --espresso:#3E2723;
+    --peony:#F4C9D6;
+    --RoseTaupe:#8A6674;
+ }
+.container{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+}
+.card{
+    display:grid;
+    gap:10px;
+    background: rgba(255, 255, 255, 0.25); /* м'яка напівпрозора картка замість рамки */
+    border-radius: 16px;
+    margin: 0;
+    padding: 20px; /* відступ від рамки до тексту */
+}
+/* прибираємо стандартні відступи браузера в картках — відстань між рядками тепер задає тільки gap */
+.card p, .card h1, .card h2{
+    margin: 0;
+}
+.cardmain{
+    display:grid;
+    gap:20px;
+    position:relative;
+    overflow:hidden; /*щоб плями не виходили за межі*/
+    min-height: 400px; /* мінімальна висота картки головної */
+}
+.cardbottom{
+    display:grid;
+    gap:10px;
+    grid-template-columns: repeat(2, 1fr);
+    padding:10px;
+}
+.special{
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    margin: 10px;
+}
+.leftbt{
+    display:flex;
+    flex-direction:row;
+    justify-content:end;
+    align-items:flex-end;
+}
+.hyeta{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr); /* глави в ряд по три */
+    gap:10px;
+    padding:10px;
+    margin:10px;
+}
+.hidden{
+    display:none;
+}
+.chapterbody{
+    display:grid;
+    grid-template-columns: 200px 1fr; /* вузька бічна панель, решта — текст */
+    gap:20px;
+}
+.knopka{
+border:none;
+background-color:transparent;
+text-decoration:underline;
+text-decoration-style: dotted;
+font: inherit;
+color: inherit;
+cursor: pointer;
+}
+.wordfirst{
+    color:rgb(24, 51, 228);
+}
+.tiphuina{
+    position:relative;
+}
+/* це для того щоб елементи тобто діти рахували координати від слово або ж від алементів батьків */
+.explain{
+    position:absolute;
+    bottom:calc(100% + 8px); /* трохи вище слова, щоб не прилипала */
+    left:0;
+    background-color:var(--RoseTaupe); /* темний рожевий з палітри */
+    color:#fff; /* білий текст, щоб добре читався на темному */
+    border-radius: 12px; /* заокруглені кути */
+    box-shadow: 0 6px 18px rgba(62, 39, 35, 0.25); /* м'яка тінь кавового кольору */
+    padding: 12px 16px;
+    width: 250px;
+    z-index: 10;
+    font-family: "Cormorant Garamond", serif; /* гарний шрифт для підказок */
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+body{
+    background-color:var(--peony);
+    color:var(--espresso);
+    font-family: "Literata", serif; /* основний шрифт для всього тексту (глава) */
+}
+.sideinfo ul{
+    list-style:none;
+    padding:0;
+}
+/* заголовки: той самий Poppins, що й Contents, тільки жирний і більший */
+h1{
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+/* рукописний — тільки для 1-2 декоративних слів малими літерами */
+.script{
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+}
+/* тонкий — для підписів, карток, бічної панелі і посилань */
+.card, .cardmain, .sideinfo, .container > a{
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+}
+/* картки на головній — вищі, щоб не виглядали голими */
+.cardbottom .card{
+    min-height: 220px;
+}
+/* ---------- скляна шапка (як на відео) ---------- */
+
+/* нижній шар: кольорові кільця, які рухаються під склом */
+.blobs{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 55%; /* тільки нижня частина шапки */
+    overflow: hidden;
+    /* плавний перехід: зверху прозоро, донизу повністю видно */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+}
+/* кожне кільце — велике коло з центром унизу посередині */
+.blob{
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    border-radius: 50%;
+    transform: translate(-50%, 50%);
+    filter: blur(18px); /* м'які краї кілець */
+    animation: drift 9s ease-in-out infinite alternate;
+}
+.blob:nth-child(1){
+    width: 1000px;
+    height: 1000px;
+    background: var(--RoseTaupe);
+}
+.blob:nth-child(2){
+    width: 680px;
+    height: 680px;
+    background: #d98aa6; /* насичений рожевий між peony і rose taupe */
+    animation-duration: 7s;
+    animation-delay: -2s;
+}
+.blob:nth-child(3){
+    width: 360px;
+    height: 360px;
+    background: #ffffff;
+    animation-duration: 5s;
+    animation-delay: -1s;
+}
+/* рух: кільця повільно пливуть вбік і дихають (більшають/меншають) */
+@keyframes drift{
+    0%   { transform: translate(-60%, 50%) scale(0.9); }
+    50%  { transform: translate(-45%, 40%) scale(1.05); }
+    100% { transform: translate(-40%, 55%) scale(0.95); }
+}
+
+/* верхній шар: скляні квадратики над кільцями */
+.tiles{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 55%;
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    align-content: start;
+    gap: 3px; /* майже впритул, як на відео */
+    padding: 3px;
+    overflow: hidden;
+}
+/* плавний перехід зверху: шар кольору фону, що тане донизу — скло ніби виростає з фону */
+.tiles::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 60%;
+    background: linear-gradient(to bottom, var(--peony) 0%, rgba(244, 201, 214, 0) 100%);
+    pointer-events: none; /* щоб не заважав клікати */
+}
+/* один скляний квадратик */
+.tile{
+    aspect-ratio: 1; /* справжній квадрат */
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px) saturate(1.4); /* розмиває кільця під ним — і виходить мозаїка */
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.18); /* ледь помітна рамка */
+    /* тільки тонкий світлий відблиск зверху — без темної тіні, щоб не було "об'ємно" */
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* текст шапки — над склом; і весь текст зверху, а скло знизу */
+.cardmain{
+    align-content: start;
+}
+.cardmain > p, .cardmain > h1{
+    position: relative;
+    z-index: 2;
+}
+
+/* "Stories written at 2 a.m." — нижче, заходить на скло */
+.cardmain > h1 + p{
+    margin-top: 70px;
+}
+/* "est. 2026" — у правий нижній кут, поверх скла */
+.cardmain > .leftbt{
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    z-index: 2;
+}
+
+/* ---------- світна кнопка (як "Let me glow") ---------- */
+.glow{
+    position: relative;
+    justify-self: end; /* кнопка праворуч у картці */
+    align-self: end;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px; /* менша кнопка */
+    font-size: 0.8rem;
+    border-radius: 999px; /* капсула */
+    background: var(--espresso);
+    color: var(--peony);
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    overflow: hidden; /* обрізає все, що поза капсулою */
+    isolation: isolate; /* щоб ::before і ::after лягли ПІД текст, а не під усю сторінку */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+/* світло, що біжить по краю: великий квадрат з градієнтом по колу, який крутиться */
+.glow::before{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 300%;
+    aspect-ratio: 1;
+    translate: -50% -50%; /* ставимо квадрат по центру кнопки */
+    background: conic-gradient(
+        transparent 0deg 250deg,
+        #E48FAE 290deg,
+        #ffffff 320deg,
+        #F4C9D6 340deg,
+        transparent 360deg
+    );
+    animation: spin 3s linear infinite;
+    z-index: -2;
+}
+/* середина кнопки зверху світла — видно тільки тонку облямівку */
+.glow::after{
+    content: "";
+    position: absolute;
+    inset: 2px; /* товщина світної облямівки */
+    border-radius: inherit;
+    background: var(--espresso);
+    z-index: -1;
+}
+@keyframes spin{
+    to { rotate: 1turn; } /* повний оберт */
+}
+/* при наведенні — трохи збільшується і світиться сильніше */
+.glow:hover{
+    color: #ffffff;
+    transform: scale(1.04);
+}
+/* кнопки "назад" (← Home, ← Contents) — не капсула, а простий тонкий текст ліворуч */
+.glow.back{
+    align-self: flex-start;
+    justify-self: start;
+    background: none;
+    padding: 0;
+    color: var(--espresso);
+    font-weight: 400;
+    font-size: 0.85rem;
+    overflow: visible;
+}
+.glow.back::before, .glow.back::after{
+    display: none; /* без світла по краю */
+}
+.glow.back:hover{
+    color: var(--RoseTaupe);
+    transform: none;
+    text-decoration: underline;
+}
+
+/* ---------- загальна розкладка сторінок ---------- */
+body{
+    margin: 0;
+}
+/* весь вміст по центру, з відступами від країв екрана */
+.container{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    box-sizing: border-box;
+}
+/* прибираємо стандартні відступи браузера — відстань задає gap контейнера */
+.container > p, .container > h1{
+    margin: 0;
+}
+/* маленький підпис над назвою (AU / ongoing) */
+.label{
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--RoseTaupe);
+}
+/* опис під назвою */
+.lead{
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    max-width: 560px;
+}
+/* "Contents" на всю ширину над картками глав */
+.hyeta > h2{
+    grid-column: 1 / -1;
+}
+.hyeta > .card{
+    min-height: 160px;
+    align-content: start; /* текст картки зверху, без дірок посередині */
+}
+
+/* ---------- сторінка глави ---------- */
+.booktitle{
+    text-align: center; /* назва фанфіка по центру */
+}
+/* бічна панель: дрібно, приглушено, і їде разом зі скролом */
+.sideinfo{
+    align-self: start;
+    font-size: 0.85rem;
+    color: var(--RoseTaupe);
+    line-height: 1.6;
+}
+.sideinfo li{
+    margin-bottom: 10px;
+}
+.badge{
+    display: inline-block;
+    border: 1px solid var(--RoseTaupe);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-weight: 500;
+}
+/* текст глави — зручний для читання */
+.textofchap1{
+    max-width: 680px;
+}
+.textofchap1 > h1{
+    font-size: 1.6rem;
+    margin-top: 0;
+}
+.textofchap1 p{
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin: 0 0 1em;
+}
+
+/* блок "Contents" — без власного фону, щоб не було картки в картці */
+.hyeta.card{
+    background: none;
+    padding: 0;
+}
+/* "Read →" на головній — простий текст, без світла */
+a.leftbt:not(.glow){
+    color: var(--espresso);
+    text-decoration: none;
+    font-weight: 400;
+}
+a.leftbt:not(.glow):hover{
+    color: var(--RoseTaupe);
+}
+
+/* ---------- розмиті плями на фоні сторінки фанфіка ---------- */
+.bgblobs{
+    position: fixed; /* на весь екран, стоять на місці при скролі */
+    inset: 0;
+    z-index: -1; /* під усім вмістом */
+    overflow: hidden;
+    pointer-events: none;
+}
+.soft{
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    filter: blur(90px); /* дуже розмиті — просто м'які плями кольору */
+    opacity: 0.45;
+    animation: float 14s ease-in-out infinite alternate;
+}
+.soft:nth-child(1){
+    background: var(--RoseTaupe);
+    top: -120px;
+    right: -80px;
+}
+.soft:nth-child(2){
+    background: #ffffff;
+    bottom: -160px;
+    left: -100px;
+    animation-duration: 18s;
+}
+.soft:nth-child(3){
+    background: #d98aa6;
+    top: 40%;
+    left: 45%;
+    width: 380px;
+    height: 380px;
+    animation-duration: 11s;
+}
+@keyframes float{
+    to { transform: translate(60px, 40px) scale(1.1); }
+}
+/* шапка головної без світлого фону картки — щоб скло плавно зливалося з фоном сторінки */
+.cardmain.card{
+    background: none;
+}
+
+/* ================= МЕДІА-ЗАПИТИ ================= */
+
+/* планшет: екран до 900px */
+@media (max-width: 900px) {
+    /* глави по дві в ряд замість трьох */
+    .hyeta{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* квадратиків менше в ряду, щоб не були дрібними */
+    .tiles{
+        grid-template-columns: repeat(12, 1fr);
+    }
+}
+
+/* телефон: екран до 600px */
+@media (max-width: 600px) {
+    /* менші відступи від країв */
+    .container{
+        padding: 20px 14px 48px;
+    }
+    /* заголовки менші */
+    h1{
+        font-size: 1.8rem;
+    }
+    /* картки на головній — одна під одною */
+    .cardbottom{
+        grid-template-columns: 1fr;
+        padding: 0;
+    }
+    .cardbottom .card{
+        min-height: 0;
+    }
+    /* глави — по одній */
+    .hyeta{
+        grid-template-columns: 1fr;
+    }
+    .hyeta > .card{
+        min-height: 0;
+    }
+    /* глава: бічна панель над текстом, а не збоку */
+    .chapterbody{
+        grid-template-columns: 1fr;
+    }
+    .textofchap1 p{
+        font-size: 1rem;
+    }
+    /* скло: менше колонок — квадратики не крихітні */
+    .tiles{
+        grid-template-columns: repeat(7, 1fr);
+    }
+    /* кільця під склом менші, щоб на вузькому екрані було видно всі кольори */
+    .blob:nth-child(1){ width: 620px; height: 620px; }
+    .blob:nth-child(2){ width: 420px; height: 420px; }
+    .blob:nth-child(3){ width: 220px; height: 220px; }
+    /* шапка головної трохи нижча */
+    .cardmain{
+        min-height: 340px;
+    }
+    /* "Stories written..." не так низько */
+    .cardmain > h1 + p{
+        margin-top: 40px;
+    }
+}
